@@ -1,6 +1,6 @@
 # RISC-V Internship Log
 
-## 🛠️ Objective
+## Objective
 
 These tasks are focused on building a complete, low-level understanding of **RISC-V-based system design**, simulation, and software bring-up. The goal was to remove the abstraction layers imposed by modern OS environments and experience what it means to program hardware directly, from the ground up.
 
@@ -17,7 +17,7 @@ This guide explains how to unpack the RISC-V toolchain, configure your environme
 
 ---
 
-## 📦 1. Unpack the Toolchain
+##  1. Unpack the Toolchain
 
 Open a terminal and run:
 
@@ -29,7 +29,7 @@ This will extract a directory, typically named `opt` or `riscv-toolchain`, conta
 
 ---
 
-## 📁 2. Locate the bin/ Directory
+## 2. Locate the bin/ Directory
 
 Navigate to the extracted directory:
 
@@ -53,15 +53,15 @@ You should see binaries like:
 
 ---
 
-## 🌐 3. Add Toolchain to Your PATH
+## 3. Add Toolchain to Your PATH
 
-### 🔹 Temporary (for current terminal session):
+### Temporary (for current terminal session):
 
 ```bash
 export PATH="$PWD:$PATH"
 ```
 
-### 🔹 Permanent (recommended):
+### Permanent (recommended):
 
 To make the change permanent:
 
@@ -81,7 +81,7 @@ source ~/.zshrc
 
 ---
 
-## ✅ 4. Verify Installation
+## 4. Verify Installation
 
 Run the following commands to ensure the toolchain is working:
 
@@ -108,13 +108,13 @@ riscv32-unknown-elf-gdb --version
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-## 🖥️ Compile "Hello, RISC-V"
+## Compile "Hello, RISC-V"
 
 This section shows how to write and compile a simple RISC-V program using the `riscv32-unknown-elf-gcc` toolchain for the `rv32imc` target.
 
 
 
-### 📄 Step 1: Create the C Source File
+### Step 1: Create the C Source File
 
 Create a file called `hello.c` with the following content:
 ````markdown
@@ -131,7 +131,7 @@ int main() {
 
 ---
 
-### ⚙️ Step 2: Compile for RV32IMC
+### Step 2: Compile for RV32IMC
 
 Use the following command to compile the code into a RISC-V ELF binary:
 
@@ -141,7 +141,7 @@ riscv32-unknown-elf-gcc -march=rv32imc -mabi=ilp32 -o hello.elf hello.c
 
 ---
 
-### 🔍 Step 3: Verify the ELF File
+### Step 3: Verify the ELF File
 
 Check that the output ELF file is for 32-bit RISC-V:
 
@@ -184,13 +184,13 @@ Here's a clean and structured **Markdown** version of your instructions with the
 
 ---
 
-## 🛠️ Generate Assembly and Understand Function Structure
+## Generate Assembly and Understand Function Structure
 
 This section explains how to generate the assembly (`.s`) file for a simple C program targeting RISC-V (`rv32imc`), and what the **function prologue** and **epilogue** mean.
 
 ---
 
-### 📄 Step 1: Source File – `hello.c`
+### Step 1: Source File – `hello.c`
 
 ```c
 #include <stdio.h>
@@ -203,7 +203,7 @@ int main() {
 
 ---
 
-### ⚙️ Step 2: Generate Assembly
+### Step 2: Generate Assembly
 
 Use the following command to generate the assembly file (`hello.s`):
 
@@ -218,7 +218,7 @@ This creates a file named `hello.s`.
 
 ---
 
-### 🧩 Step 3: Understand the Prologue and Epilogue
+### Step 3: Understand the Prologue and Epilogue
 
 Open `hello.s` and look for lines like these inside the `main` function:
 
@@ -264,13 +264,13 @@ These reverse the prologue steps, restoring the original state before returning.
 
 ---
 
-## 🧰 Convert and Disassemble RISC-V ELF
+## Convert and Disassemble RISC-V ELF
 
 This guide shows how to convert your compiled ELF binary into a raw hex file and disassemble it for analysis.
 
 ---
 
-### 🔄 Step 1: Disassemble the ELF File
+### Step 1: Disassemble the ELF File
 
 ```bash
 riscv32-unknown-elf-objdump -d hello.elf > hello.dump
@@ -280,7 +280,7 @@ This generates a human-readable disassembly in `hello.dump`.
 
 ---
 
-### 🔃 Step 2: Generate Intel HEX Format
+### Step 2: Generate Intel HEX Format
 
 ```bash
 riscv32-unknown-elf-objcopy -O ihex hello.elf hello.hex
@@ -290,7 +290,7 @@ This converts the ELF into an Intel HEX format file (`hello.hex`), often used fo
 
 ---
 
-### 🧐 Understanding the Disassembly Output
+### Understanding the Disassembly Output
 
 A line in the disassembly typically looks like this:
 
@@ -311,7 +311,7 @@ Each column represents:
 
 ---
 
-### 🧪 Example Instruction Breakdown
+### Example Instruction Breakdown
 
 **Instruction:**
 
@@ -345,9 +345,9 @@ Each column represents:
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-## 🧠 RV32 Integer Registers & Calling Convention
+## RV32 Integer Registers & Calling Convention
 
-### 📋 Register Table
+### Register Table
 
 | Register | ABI Name | Description / Role                            |
 | -------- | -------- | --------------------------------------------- |
@@ -400,7 +400,7 @@ Each column represents:
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-### ✅ 6. Stepping with GDB
+### 6. Stepping with GDB
 
 **Command to launch GDB:**
 
@@ -454,7 +454,7 @@ Breakpoint 1, main () at hello.c:4
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-### ✅ Running Under an Emulator
+### Running Under an Emulator
 
 **Minimal `hello.c` for bare-metal QEMU run:**
 
@@ -497,7 +497,7 @@ qemu-system-riscv32 -nographic -machine sifive_e -kernel hello.elf -bios none
 **Expected Behavior:**
 
 * Program runs silently (infinite loop).
-* No crash = ✅ success.
+* No crash =  success.
 * To exit QEMU:
   Press `Ctrl + A`, then `X`.
 
@@ -519,7 +519,7 @@ qemu-system-riscv32 -nographic -machine sifive_e -kernel hello.elf -bios none
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-### ✅ Exploring GCC Optimisation
+### Exploring GCC Optimisation
 
 **`hello.c` Source Code:**
 
@@ -585,9 +585,9 @@ Great catch, Naren — let me now **clearly explain** the three key optimization
 
 ---
 
-### 🧠 GCC Optimisations Explained
+### GCC Optimisations Explained
 
-#### ✅ 1. Dead-Code Elimination
+#### 1. Dead-Code Elimination
 
 > **What it is:** The compiler removes any code or variables that are never used or have no effect on program output.
 
@@ -601,11 +601,11 @@ return 0;
 * With `-O0`: This line **stays** in the assembly output.
 * With `-O2`: The `unused` variable is **completely removed** from the `.s` file.
 
-🔍 **Why:** To reduce code size and improve performance.
+ **Why:** To reduce code size and improve performance.
 
 ---
 
-#### ✅ 2. Register Allocation
+#### 2. Register Allocation
 
 > **What it is:** The compiler tries to **keep values in registers** (like `t0`, `a0`, etc.) instead of RAM/stack to speed up access.
 
@@ -618,11 +618,11 @@ int result = a + b;
 * With `-O0`: `a` and `b` may be loaded/stored using memory (e.g., stack).
 * With `-O2`: `a` and `b` are often kept in registers throughout.
 
-🔍 **Why:** Registers are faster than RAM — better performance.
+ **Why:** Registers are faster than RAM — better performance.
 
 ---
 
-#### ✅ 3. Function Inlining
+#### 3. Function Inlining
 
 > **What it is:** The compiler replaces a function call with the actual function code to avoid the cost of a `call` and `return`.
 
@@ -639,7 +639,7 @@ int main() {
 * With `-O0`: You'll see a `call add` in assembly.
 * With `-O2`: The call to `add` disappears — it gets **inlined into `main()`**.
 
-🔍 **Why:** Reduces function-call overhead and may allow further optimization.
+**Why:** Reduces function-call overhead and may allow further optimization.
 
 </details>
 
@@ -659,7 +659,7 @@ int main() {
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-### ✅ 9. Inline Assembly (Read `cycle` CSR)
+### 9. Inline Assembly (Read `cycle` CSR)
 
 **`hello.c`**
 
@@ -786,7 +786,7 @@ int main() {
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-## 🛠️ Objective
+## Objective
 
 Create a minimal linker script that places:
 
@@ -797,7 +797,7 @@ For the `RV32IMC` RISC-V target (bare-metal, no OS).
 
 ---
 
-## 📦 Step 1: Create the C Source File
+## Step 1: Create the C Source File
 
 ```bash
 nano main.c
@@ -819,7 +819,7 @@ Save and exit.
 
 ---
 
-## 📁 Step 2: Create the Linker Script
+## Step 2: Create the Linker Script
 
 ```bash
 nano link.ld
@@ -843,7 +843,7 @@ Save and exit.
 
 ---
 
-## 🌐 Step 3: Compile with the Custom Linker Script
+## Step 3: Compile with the Custom Linker Script
 
 ```bash
 riscv64-unknown-elf-gcc -march=rv32imac -mabi=ilp32 -nostdlib -T link.ld -o output.elf main.c
@@ -853,7 +853,7 @@ This compiles your program without the standard library and uses your custom mem
 
 ---
 
-## ✅ Step 4: Verify Section Placement
+## Step 4: Verify Section Placement
 
 Use `objdump` to confirm that the sections are correctly placed:
 
@@ -876,7 +876,7 @@ This confirms:
 
 ---
 
-## 💡 Flash vs. SRAM — Why Are They Separated?
+## Flash vs. SRAM — Why Are They Separated?
 
 | Memory Type | Section | Properties                             |
 | ----------- | ------- | -------------------------------------- |
@@ -907,19 +907,19 @@ This confirms:
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-## 🛠️ Objective
+## Objective
 
 Understand what `crt0.S` (C Runtime Zero) does in a bare-metal RISC-V system and how it prepares the environment before `main()` runs.
 
 ---
 
-## 🔍 What is `crt0.S`?
+## What is `crt0.S`?
 
 `crt0.S` is the **startup assembly code** that runs **before `main()`** in a bare-metal system. It does not rely on any OS or standard C runtime — it provides the **minimum initialization** needed to run a C program on hardware (or a simulator like QEMU).
 
 ---
 
-## ⚙️ Responsibilities of `crt0.S`
+## Responsibilities of `crt0.S`
 
 Typical tasks performed:
 
@@ -960,7 +960,7 @@ Typical tasks performed:
 
 ---
 
-## 📦 Where Do You Get `crt0.S`?
+## Where Do You Get `crt0.S`?
 
 Options include:
 
@@ -981,7 +981,7 @@ These are often customized for:
 
 ---
 
-## 📄 Minimal Example of `crt0.S`
+## Minimal Example of `crt0.S`
 
 ```asm
 .section .init
@@ -1007,7 +1007,7 @@ hang:
 
 ---
 
-## 🧠 Why This Matters
+## Why This Matters
 
 Bare-metal systems do **not** have:
 
@@ -1041,13 +1041,13 @@ So `crt0.S` acts as your **bare-metal bootstrapping code**, and it must be tailo
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-### ❓ Objective
+### Objective
 
 Demonstrate how to enable the **machine-timer interrupt (MTIP)** and write a simple handler in C/assembly.
 
 ---
 
-### 🧰 Steps Summary
+### Steps Summary
 
 - Set up `mtime` and `mtimecmp` registers using memory-mapped I/O (CLINT).
 - Enable the **MTIE** bit in the `mie` CSR.
@@ -1058,7 +1058,7 @@ Demonstrate how to enable the **machine-timer interrupt (MTIP)** and write a sim
 
 ---
 
-### 🧾 Minimal Code Snippets
+### Minimal Code Snippets
 
 **Timer Handler in C:**
 ```c
@@ -1116,7 +1116,7 @@ qemu-system-riscv32 -nographic -machine virt -bios none -kernel mtip.elf -serial
 
 ---
 
-### 🧠 Why It Matters
+### Why It Matters
 
 * Essential for preemptive multitasking and real-time systems.
 * Lays the foundation for writing OS-level features on RISC-V.
@@ -1145,13 +1145,13 @@ qemu-system-riscv32 -nographic -machine virt -bios none -kernel mtip.elf -serial
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-### ❓ What is the “A” Extension?
+### What is the “A” Extension?
 
 The `'A'` extension in `rv32imac` stands for **Atomic Instructions**, and it's what differentiates `rv32imac` from `rv32imc`. These instructions are crucial in concurrent and multi-core systems where multiple threads or cores access shared memory.
 
 ---
 
-### 🧠 Why Is It Useful?
+### Why Is It Useful?
 
 The `A` extension adds **atomic read-modify-write instructions** to the instruction set. These are essential for:
 
@@ -1162,7 +1162,7 @@ The `A` extension adds **atomic read-modify-write instructions** to the instruct
 
 ---
 
-### 🧩 Instructions Introduced
+### Instructions Introduced
 
 The extension introduces the following atomic instructions:
 
@@ -1184,7 +1184,7 @@ These allow **atomic memory updates** without disabling interrupts or using heav
 
 ---
 
-### 📌 Summary
+### Summary
 
 If you're writing:
 - Bare-metal firmware for a **single-core system**: `rv32imc` is usually enough.
@@ -1199,20 +1199,20 @@ If you're writing:
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-### ❓ Objective
+### Objective
 
 Provide a **two-thread mutex example** (pseudo-threads inside `main`) using `lr.w` / `sc.w` atomic primitives on **RV32** architecture.
 
 ---
 
-### 🔒 Approach: Spinlock using `lr.w` / `sc.w`
+### Approach: Spinlock using `lr.w` / `sc.w`
 
 - The lock is implemented as a **spinlock** using RISC-V's `lr.w` (load-reserved) and `sc.w` (store-conditional) instructions.
 - Only one "pseudo-thread" (loop block in main) can enter the critical section at a time.
 
 ---
 
-### 🔐 Spinlock Code (C + Inline ASM)
+### Spinlock Code (C + Inline ASM)
 
 ```c
 volatile int lock = 0;
@@ -1240,7 +1240,7 @@ void release_lock(volatile int *lock) {
 
 ---
 
-### 🤖 Simulated Two Threads in `main()`
+### Simulated Two Threads in `main()`
 
 ```c
 int shared_counter = 0;
@@ -1273,7 +1273,7 @@ int main() {
 
 ---
 
-### 🧠 Why It Matters
+### Why It Matters
 
 * Demonstrates **real-world use** of atomic primitives (`lr.w`, `sc.w`).
 * Teaches **synchronization** and **concurrency** on a bare-metal system.
@@ -1301,13 +1301,13 @@ int main() {
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-## 🛠️ Objective
+## Objective
 
 Enable the use of `printf()` in a bare-metal RISC-V environment by retargeting the `_write` syscall to send characters to a memory-mapped UART.
 
 ---
 
-## 📦 Requirements
+## Requirements
 
 * Memory-mapped UART output (e.g., at `0x10000000`)
 * Newlib for standard C support (e.g., `printf`)
@@ -1317,9 +1317,9 @@ Enable the use of `printf()` in a bare-metal RISC-V environment by retargeting t
 
 ---
 
-## 📄 Code Snippets
+## Code Snippets
 
-### 🔧 `syscalls.c`
+### `syscalls.c`
 
 ```c
 #define UART0_ADDR 0x10000000UL
@@ -1343,7 +1343,7 @@ void* _sbrk(int incr) {
 
 ---
 
-### 🔗 `link.ld` (add `_end` after `.bss`)
+### `link.ld` (add `_end` after `.bss`)
 
 ```ld
 .bss : {
@@ -1354,7 +1354,7 @@ void* _sbrk(int incr) {
 
 ---
 
-### 🚀 `main.c`
+### `main.c`
 
 ```c
 #include <stdio.h>
@@ -1368,7 +1368,7 @@ int main() {
 
 ---
 
-### 📦 Startup `crt0.S`
+### Startup `crt0.S`
 
 ```asm
 .section .text
@@ -1385,7 +1385,7 @@ stack_top:
 
 ---
 
-### 🧱 Build Command
+### Build Command
 
 ```bash
 riscv32-unknown-elf-gcc -Wall -O2 -ffreestanding -nostdlib \
@@ -1395,7 +1395,7 @@ riscv32-unknown-elf-gcc -Wall -O2 -ffreestanding -nostdlib \
 
 ---
 
-### 🏃‍♂️ Run on QEMU
+### Run on QEMU
 
 ```bash
 qemu-system-riscv32 -nographic -machine virt -bios none \
@@ -1427,19 +1427,19 @@ This confirms that `printf()` is internally using `_write()`, and it's been redi
 <details>
 <summary><strong>🧾 Instructions</strong></summary>
 
-### 🛠️ Objective
+###  Objective
 
 Determine the endianness of a RISC-V RV32 system using a union trick to inspect byte ordering.
 
 ---
 
-### 🧠 Background
+### Background
 
 In little-endian systems (like RV32 by default), the least significant byte of a multi-byte value is stored at the **lowest** memory address.
 
 ---
 
-### 📄 main.c
+### main.c
 
 ```c
 #include <stdio.h>
@@ -1465,7 +1465,7 @@ int main() {
 
 ---
 
-### ⚙️ Compilation Command
+### Compilation Command
 
 ```bash
 riscv32-unknown-elf-gcc -Wall -O2 -ffreestanding -nostdlib \
@@ -1475,7 +1475,7 @@ riscv32-unknown-elf-gcc -Wall -O2 -ffreestanding -nostdlib \
 
 ---
 
-### 🚀 Run on QEMU
+### Run on QEMU
 
 ```bash
 qemu-system-riscv32 -nographic -machine virt -bios none \
@@ -1484,7 +1484,7 @@ qemu-system-riscv32 -nographic -machine virt -bios none \
 
 ---
 
-### 📄 link.ld
+### link.ld
 
 ```ld
 ENTRY(_start)
@@ -1519,7 +1519,7 @@ SECTIONS {
 
 ---
 
-### 📄 crt0.S (Minimal Startup)
+### crt0.S (Minimal Startup)
 
 ```asm
 .section .init
@@ -1539,7 +1539,7 @@ _start:
 
 ---
 
-### 📄 syscalls.c (Minimal Syscalls)
+### syscalls.c (Minimal Syscalls)
 
 ```c
 #include <sys/stat.h>
@@ -1582,7 +1582,7 @@ int _isatty(int file) { return 1; }
 
 ---
 
-### 🧾 Explanation
+### Explanation
 
 | Memory Address | Byte Label | Value |
 | -------------- | ---------- | ----- |
@@ -1598,12 +1598,12 @@ This confirms **little-endian** byte ordering: LSB is stored at the lowest memor
 ---
 
 
-## 🧾 Summary
+## Summary
 
 
 
 
-## 📘 What is RISC-V?
+## What is RISC-V?
 
 * RISC-V is an **open Instruction Set Architecture (ISA)** — a blueprint that defines the instructions a processor can execute.
 * ❌ It is **not** a processor, Verilog code, or a physical chip.
@@ -1612,7 +1612,7 @@ This confirms **little-endian** byte ordering: LSB is stored at the lowest memor
 
 ---
 
-## 📅 Why We Did These Tasks
+## Why We Did These Tasks
 
 Each weekly task was designed to teach **core concepts** behind bare-metal embedded systems using RISC-V.
 
@@ -1633,7 +1633,7 @@ Each weekly task was designed to teach **core concepts** behind bare-metal embed
 
 ---
 
-## 🧠 Final Reflection
+## Final Reflection
 
 Through these tasks, we developed a **full-stack perspective** on bare-metal RISC-V systems. Key takeaways:
 
@@ -1646,7 +1646,7 @@ Through these tasks, we developed a **full-stack perspective** on bare-metal RIS
 
 ---
 
-## 🎯 Why This Matters
+## Why This Matters
 
 We didn’t just learn RISC-V as an architecture — we **experienced** the process of bringing up a real system based on it. This included:
 
