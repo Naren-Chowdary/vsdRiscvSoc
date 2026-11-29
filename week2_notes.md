@@ -45,31 +45,31 @@ Here is a complete `README.md`-style Markdown write-up for your **Week 2** submi
 
 ---
 
-# 📁 Week 2 – Caravel SoC RTL Exploration and VCS Simulation
+# Week 2 – Caravel SoC RTL Exploration and VCS Simulation
 
 <details>
-<summary><strong>✅ Tasks Completed</strong></summary>
+<summary><strong> Tasks Completed</strong></summary>
 
-### ✔️ Summary of Steps Completed:
+###  Summary of Steps Completed:
 
 | Step | Description                                     | Status |
 | ---- | ----------------------------------------------- | ------ |
-| 0    | Prerequisites checked (PDK, VCS, repo cloned)   | ✅ Done |
-| 1    | Git branch creation and repo sync               | ✅ Done |
-| 2    | Caravel RTL analysis and markdown documentation | ✅ Done |
-| 3    | VCS hierarchy generation                        | ✅ Done |
-| 4    | Deep-dive into RTL submodules                   | ✅ Done |
-| 5    | First full-chip VCS compile and run             | ✅ Done |
-| 6    | Documentation and folder packaging              | ✅ Done |
+| 0    | Prerequisites checked (PDK, VCS, repo cloned)   |  Done |
+| 1    | Git branch creation and repo sync               |  Done |
+| 2    | Caravel RTL analysis and markdown documentation |  Done |
+| 3    | VCS hierarchy generation                        |  Done |
+| 4    | Deep-dive into RTL submodules                   |  Done |
+| 5    | First full-chip VCS compile and run             |  Done |
+| 6    | Documentation and folder packaging              |  Done |
 
 </details>
 
 ---
 
 <details>
-<summary><strong>📘 Week2 Notes (docs/week2_notes.md)</strong></summary>
+<summary><strong> Week2 Notes (docs/week2_notes.md)</strong></summary>
 
-## 1️⃣ Major Submodules in `caravel.v`
+## 1️ Major Submodules in `caravel.v`
 
 The top-level RTL file is [`rtl/caravel.v`](https://github.com/vsdip/vsdRiscvScl180/blob/main/rtl/caravel.v). The **four major submodules** instantiated inside `caravel` are:
 
@@ -85,7 +85,7 @@ The top-level RTL file is [`rtl/caravel.v`](https://github.com/vsdip/vsdRiscvScl
 
 ---
 
-## 2️⃣ Signals Crossing Management Protect Boundary
+## 2️ Signals Crossing Management Protect Boundary
 
 The following signals cross from the management SoC to the user region:
 
@@ -108,7 +108,7 @@ The following signals cross from the management SoC to the user region:
 
 ---
 
-## 3️⃣ Clock & Reset Synchronization
+## 3️ Clock & Reset Synchronization
 
 * **Clock Synchronization**:
 
@@ -121,7 +121,7 @@ The following signals cross from the management SoC to the user region:
 
 ---
 
-## 4️⃣ RTL Deep Dive Summary
+## 4️ RTL Deep Dive Summary
 
 | Submodule              | Source File(s)               | Notes                                                            |
 | ---------------------- | ---------------------------- | ---------------------------------------------------------------- |
@@ -135,11 +135,11 @@ The following signals cross from the management SoC to the user region:
 ---
 
 <details>
-<summary><strong>🛠️ VCS Compilation & Hierarchy Generation</strong></summary>
+<summary><strong> VCS Compilation & Hierarchy Generation</strong></summary>
 
-## 5️⃣ First Full-Chip Compile
+## 5️ First Full-Chip Compile
 
-### ✅ Compilation & Simulation Steps:
+###  Compilation & Simulation Steps:
 
 ```bash
 # Step 1: Create filelist
@@ -158,9 +158,9 @@ vcs -full64 -debug_access+all -sverilog \
 ./simv +clk_period=10ns -l run.log
 ```
 
-📸 Screenshot of last lines of `run.log`: ✅ Attached
-📄 Log files: `compile.log`, `run.log` — ✅ Present in submission
-🔁 Encountered & resolved error:
+ Screenshot of last lines of `run.log`:  Attached
+ Log files: `compile.log`, `run.log` —  Present in submission
+ Encountered & resolved error:
 
 * `caravel_boot_tb.v` was initially missing — manually downloaded
 * Missing modules like `copyright_block` — fetched from upstream repo
@@ -168,7 +168,7 @@ vcs -full64 -debug_access+all -sverilog \
 
 ---
 
-## 6️⃣ Hierarchy Dump
+## 6️ Hierarchy Dump
 
 ```bash
 vcs -full64 -sverilog -debug_access+none \
@@ -179,16 +179,16 @@ echo 'write -hierarchy hierarchy.txt' > generate_hierarchy.tcl
 dve -full64 -vpd vcdplus.vpd -command generate_hierarchy.tcl
 ```
 
-✅ `docs/hierarchy.txt` was manually generated and moved from `csrc/DVEfiles`
+ `docs/hierarchy.txt` was manually generated and moved from `csrc/DVEfiles`
 
 </details>
 
 ---
 
 <details>
-<summary><strong>💡 Challenges Faced & Solutions</strong></summary>
+<summary><strong> Challenges Faced & Solutions</strong></summary>
 
-### 🔧 Challenges & Fixes
+###  Challenges & Fixes
 
 | Issue                                                       | Solution                                                             |
 | ----------------------------------------------------------- | -------------------------------------------------------------------- |
