@@ -9,9 +9,9 @@ These tasks are focused on building a complete, low-level understanding of **RIS
 ## 1. Install & Sanity-Check the Toolchain
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
-# 🛠️ RISC-V Toolchain Setup Guide (RV32IMAC)
+# RISC-V Toolchain Setup Guide (RV32IMAC)
 
 This guide explains how to unpack the RISC-V toolchain, configure your environment, and verify that everything is working correctly.
 
@@ -94,7 +94,7 @@ riscv32-unknown-elf-gdb --version
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/4b74a2c0-7e89-49ac-8640-2667047ae4f9)
 
@@ -106,7 +106,7 @@ riscv32-unknown-elf-gdb --version
 ## 2. Compile Hello, RISC V
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ## Compile "Hello, RISC-V"
 
@@ -166,7 +166,7 @@ This confirms that the binary was successfully compiled for the RV32IMC architec
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/5346adc5-d046-4273-a028-0245e8d59145)
 
@@ -178,7 +178,7 @@ This confirms that the binary was successfully compiled for the RV32IMC architec
 ## 3. From C to Assembly
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 Here's a clean and structured **Markdown** version of your instructions with the `.s` file generation and explanation request:
 
@@ -247,7 +247,7 @@ These reverse the prologue steps, restoring the original state before returning.
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/43dcf14d-3a6b-4889-8f9f-d7843ac178e3)
 
@@ -260,7 +260,7 @@ These reverse the prologue steps, restoring the original state before returning.
 ## 4. HEX Dump and Disassembly
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ---
 
@@ -329,7 +329,7 @@ Each column represents:
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/68b57372-a03a-4e51-bc3b-905d5b441cf4)
 ![image](https://github.com/user-attachments/assets/4f5b4ef1-8944-48ad-87a5-54c50389688e)
@@ -343,7 +343,7 @@ Each column represents:
 ## 5. ABI & Register Cheat Sheet
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ## RV32 Integer Registers & Calling Convention
 
@@ -398,7 +398,7 @@ Each column represents:
 ## 6. Stepping With GDB
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ### 6. Stepping with GDB
 
@@ -439,7 +439,7 @@ Breakpoint 1, main () at hello.c:4
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/cc102f63-dc88-48dd-a2fe-64da362e2ada)
 ![image](https://github.com/user-attachments/assets/e179c793-03d9-4ed5-a02b-ef1e9cb06d70)
@@ -452,7 +452,7 @@ Breakpoint 1, main () at hello.c:4
 ## 7. Running Under An Emulator
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ### Running Under an Emulator
 
@@ -504,7 +504,7 @@ qemu-system-riscv32 -nographic -machine sifive_e -kernel hello.elf -bios none
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/660ccbf1-5af3-4c3c-a3c8-e7dddcd7de13)
 
@@ -517,7 +517,7 @@ qemu-system-riscv32 -nographic -machine sifive_e -kernel hello.elf -bios none
 ## 8. Exploring GCC Optimisation
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ### Exploring GCC Optimisation
 
@@ -644,7 +644,7 @@ int main() {
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/981649f0-be96-4a1f-9c7b-1cbcd977b1d4)
 ![image](https://github.com/user-attachments/assets/20534496-c117-4dbf-8d39-0d60718bfd9a)
@@ -657,7 +657,7 @@ int main() {
 ## 9. Inline Assembly (Read `cycle` CSR)
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ### 9. Inline Assembly (Read `cycle` CSR)
 
@@ -721,7 +721,7 @@ riscv64-unknown-elf-objdump -d hello.elf > hello.dump
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/df8e5950-af39-45cb-bce9-57b749f4a957)
 ![image](https://github.com/user-attachments/assets/1f9b372f-15c6-4595-ba3b-af497c64aa9c)
@@ -736,7 +736,7 @@ riscv64-unknown-elf-objdump -d hello.elf > hello.dump
 ## 10. MMIO GPIO Toggle Using Volatile Pointers
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ### 10. MMIO GPIO Toggle Using Volatile Pointers
 
@@ -769,7 +769,7 @@ int main() {
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/887acfb6-fb9a-4e06-965b-f24b2d2067bb)
 ![image](https://github.com/user-attachments/assets/3a6f0583-3b38-441d-ba7d-12ece71451cd)
@@ -784,7 +784,7 @@ int main() {
 ## 11. Linker Script 101
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ## Objective
 
@@ -889,7 +889,7 @@ This confirms:
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/99fc06c3-5bc4-4b9b-a810-22f5c01e15b2)
 
@@ -905,7 +905,7 @@ This confirms:
 ## 12. Start-up Code & `crt0`
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ## Objective
 
@@ -1023,7 +1023,7 @@ So `crt0.S` acts as your **bare-metal bootstrapping code**, and it must be tailo
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/937d9bd7-1818-4380-b310-016f53694943)
 ![image](https://github.com/user-attachments/assets/fbc52086-97be-4f8c-9ec6-4aea9aeb84fa)
@@ -1039,7 +1039,7 @@ So `crt0.S` acts as your **bare-metal bootstrapping code**, and it must be tailo
 ## 13. Interrupt Primer
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ### Objective
 
@@ -1125,7 +1125,7 @@ qemu-system-riscv32 -nographic -machine virt -bios none -kernel mtip.elf -serial
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 
 ![image](https://github.com/user-attachments/assets/9b65fc49-e209-4d7f-ae5f-f2ee07ddb5e8)
@@ -1143,7 +1143,7 @@ qemu-system-riscv32 -nographic -machine virt -bios none -kernel mtip.elf -serial
 ## 14. rv32imac vs rv32imc – What’s the “A”?
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ### What is the “A” Extension?
 
@@ -1197,7 +1197,7 @@ If you're writing:
 ## 15. Atomic Test Program
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ### Objective
 
@@ -1282,7 +1282,7 @@ int main() {
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/bca50249-592c-4097-a98f-be4529d6a0a1)
 ![image](https://github.com/user-attachments/assets/e9e5643a-3c90-489e-86a6-89aba5598e02)
@@ -1299,7 +1299,7 @@ int main() {
 ## 16. Using Newlib printf Without an OS
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ## Objective
 
@@ -1405,7 +1405,7 @@ qemu-system-riscv32 -nographic -machine virt -bios none \
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/b79c6526-43b0-41ae-9703-19b9e207ac6c)
 ![image](https://github.com/user-attachments/assets/57b1d3ef-7df9-4cd7-8516-306c8933c2e3)
@@ -1425,7 +1425,7 @@ This confirms that `printf()` is internally using `_write()`, and it's been redi
 ## 17: Endianness Check (Little vs Big Endian)
 
 <details>
-<summary><strong>🧾 Instructions</strong></summary>
+<summary><strong> Instructions</strong></summary>
 
 ###  Objective
 
@@ -1572,7 +1572,7 @@ int _isatty(int file) { return 1; }
 </details>
 
 <details>
-<summary><strong>📸 Output & Screenshots</strong></summary>
+<summary><strong> Output & Screenshots</strong></summary>
 
 ![image](https://github.com/user-attachments/assets/b79c6526-43b0-41ae-9703-19b9e207ac6c)
 ![image](https://github.com/user-attachments/assets/ae2367a4-98a6-4460-8432-94044d66f326)
